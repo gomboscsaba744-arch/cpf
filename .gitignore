@@ -1,0 +1,7 @@
+venv/
+telegram_session/
+.DS_Store
+__pycache__/
+*.pyc
+*.png
+*.html

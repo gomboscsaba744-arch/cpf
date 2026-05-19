@@ -1,0 +1,30 @@
+import ddddocr
+from PIL import Image
+import io
+
+with open("real_captcha.png", 'rb') as f:
+    image_bytes = f.read()
+
+det = ddddocr.DdddOcr(det=True, show_ad=False)
+poses = det.detection(image_bytes)
+poses = sorted(poses, key=lambda b: b[0])
+poses = [b for b in poses if b[2]-b[0] > 15 and b[3]-b[1] > 15]
+
+if len(poses) >= 2:
+    box1, box2 = poses[0], poses[1]
+    img = Image.open(io.BytesIO(image_bytes)).convert('L')
+    pixels = img.load()
+    for x in range(img.width):
+        for y in range(img.height):
+            pixels[x, y] = 255 if pixels[x, y] > 160 else 0
+            
+    x_start, x_end = box1[2], box2[0]
+    y_start, y_end = min(box1[1], box2[1]), max(box1[3], box2[3])
+    
+    op_img = img.crop((x_start, y_start, x_end, y_end))
+    op_pixels = op_img.load()
+    
+    for y in range(op_img.height):
+        row_pixels = [x for x in range(op_img.width) if op_pixels[x, y] == 255]
+        if row_pixels:
+            print(f"Y={y}: {'*' * len(row_pixels)}")

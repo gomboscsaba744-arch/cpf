@@ -1,0 +1,1 @@
+<span class="translatable-message"><span class="emoji emoji-native">🔐</span> <strong>Seu acesso está suspenso.</strong> Resolva o captcha para continuar.</span><span class="time"><span class="i18n" dir="auto">21:19</span><div class="time-inner" title="14 May 2026, 21:19:00"><span class="i18n" dir="auto">21:19</span></div></span><span class="clearfix"></span>
